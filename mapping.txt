@@ -1,0 +1,20 @@
+mlp-breast-cancer/
+├── data/
+│   ├── raw/              # دیتاست خام
+│   └── processed/        # داده پردازش‌شده
+├── notebooks/            # نوت‌بوک EDA
+├── src/
+│   ├── __init__.py
+│   ├── data.py           # لود داده
+│   ├── preprocess.py     # پیش‌پردازش
+│   ├── model.py          # تعریف MLP
+│   ├── train.py          # حلقه آموزش
+│   └── evaluate.py       # ارزیابی
+├── experiments/          # نتایج آزمایش‌ها
+├── reports/
+│   └── figures/          # نمودارها
+├── main.py
+├── config.yaml
+├── requirements.txt
+├── .gitignore
+└── README.md
