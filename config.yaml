@@ -1,0 +1,27 @@
+# Project configuration for the MLP Breast Cancer classification pipeline.
+
+data:
+  raw_path: "data/raw/data.csv"
+
+preprocess:
+  test_size: 0.2
+  random_state: 42
+
+model:
+  hidden_dims: [64, 32]
+  dropout: 0.2
+
+train:
+  epochs: 100
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.0001
+  val_size: 0.15
+  patience: 15
+  seed: 42
+
+outputs:
+  checkpoint_path: "checkpoints/best_mlp.pt"
+  history_path: "reports/training_history.json"
+  metrics_path: "reports/test_metrics.json"
+  figures_dir: "reports/figures"
