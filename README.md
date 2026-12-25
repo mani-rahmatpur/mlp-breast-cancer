@@ -92,11 +92,13 @@ pip install -r requirements.txt
 
 ## 🚀 Usage
 
+Run the full end-to-end pipeline (data loading → preprocessing → training → evaluation):
+
 ```bash
 python main.py --config config.yaml
 ```
 
-(Further details will be added as the project progresses)
+All hyperparameters, paths, and settings are controlled via `config.yaml`.
 
 ---
 
