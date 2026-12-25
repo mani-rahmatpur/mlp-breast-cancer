@@ -85,6 +85,7 @@ def evaluate_model(
     hidden_dims: tuple[int, ...] = (64, 32),
     dropout: float = 0.2,
     seed: int = 42,
+    test_size: float = 0.2,
 ) -> dict:
     """
     Load the best checkpoint, evaluate on the untouched test set,
@@ -102,7 +103,9 @@ def evaluate_model(
     # Reproduce exact same preprocessing/split as training (deterministic via seed=42)
     df = load_data(data_path)
     X, y = get_feature_target(df)
-    _, X_test, _, y_test, _ = preprocess_data(X, y, random_state=seed)
+    _, X_test, _, y_test, _ = preprocess_data(
+        X, y, test_size=test_size, random_state=seed
+    )
 
     input_dim = X_test.shape[1]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
